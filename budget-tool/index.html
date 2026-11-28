@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>予実管理ダッシュボード：URL変更のお知らせ</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; background: #f4f6fa; color: #1f2d3d; }
+  .card { background: #fff; max-width: 520px; margin: 16px; padding: 28px 24px; border-radius: 12px;
+          box-shadow: 0 2px 12px rgba(0,0,0,.08); line-height: 1.8; }
+  h1 { font-size: 1.25rem; margin: 0 0 12px; }
+  .url { display: block; word-break: break-all; font-weight: bold; margin: 8px 0 16px; color: #2a6fd6; }
+  .note { background: #fff6e0; border-radius: 8px; padding: 10px 12px; margin: 12px 0; }
+  a.btn { display: inline-block; background: #3b7ddd; color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 8px; }
+  .count { color: #667; font-size: .9rem; margin-top: 12px; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #1b1f27; color: #e6e9ef; }
+    .card { background: #262b35; box-shadow: none; }
+    .note { background: #3a3424; }
+    .url { color: #8ab4f8; }
+    .count { color: #a0a8b8; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>予実管理ダッシュボードのURLが変わりました</h1>
+  <div>新しいURLはこちらです。</div>
+  <a class="url" href="https://wise-budget-26d4c.web.app/">https://wise-budget-26d4c.web.app/</a>
+  <div class="note">お気に入り（ブックマーク）を、新しいURLで登録し直してください。<br>このURLは、しばらくすると開けなくなります。</div>
+  <a class="btn" href="https://wise-budget-26d4c.web.app/">新しいURLを開く</a>
+  <div class="count"><span id="sec">5</span>秒後に自動で移動します。</div>
+</div>
+<script>
+  var s = 5, el = document.getElementById('sec');
+  var t = setInterval(function () {
+    s -= 1; el.textContent = s;
+    if (s <= 0) { clearInterval(t); location.replace('https://wise-budget-26d4c.web.app/'); }
+  }, 1000);
+</script>
+</body>
+</html>
